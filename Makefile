@@ -45,11 +45,12 @@ ${LIBDIR}/libspatialite.a: ${LIBDIR}/libsqlite3.a ${LIBDIR}/libproj.a ${LIBDIR}/
 	--prefix=${PREFIX} \
 	--with-geosconfig=${BINDIR}/geos-config \
 	--disable-freexl \
-    --disable-minizip \
-    --disable-gcov \
-    --disable-examples \
-    --disable-libxml2 \
-    --disable-shared \
+	--disable-minizip \
+	--disable-gcov \
+	--disable-examples \
+	--disable-libxml2 \
+	--disable-shared \
+	--enable-module-only \
 	&& make clean install-strip
 
 ${CURDIR}/spatialite:
