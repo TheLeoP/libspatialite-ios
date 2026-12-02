@@ -29,7 +29,7 @@ UTHASHDIR = ${CURDIR}/uthash
 CXX = ${XCODE_DEVELOPER}/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
 CC = ${XCODE_DEVELOPER}/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
 CFLAGS =-target ${IOS_TARGET} -isysroot ${IOS_SDK} -I${IOS_SDK}/usr/include -I${INCLUDEDIR} -I${UTHASHDIR} -mios-version-min=17.0 -Os -fembed-bitcode
-CXXFLAGS =-target ${IOS_TARGET} -stdlib=libc++ -std=c++11 -isysroot ${IOS_SDK} -I${IOS_SDK}/usr/include -I${INCLUDEDIR} -I${UTHASHDIR} -mios-version-min=17.0 -Os -fembed-bitcode
+CXXFLAGS =-target ${IOS_TARGET} -stdlib=libc++ -std=c++17 -isysroot ${IOS_SDK} -I${IOS_SDK}/usr/include -I${INCLUDEDIR} -I${UTHASHDIR} -mios-version-min=17.0 -Os -fembed-bitcode
 LDFLAGS =-stdlib=libc++ -isysroot ${IOS_SDK} -L${LIBDIR} -L${IOS_SDK}/usr/lib -arch ${IOS_ARCH} -mios-version-min=17.0
 
 arch: ${LIBDIR}/libspatialite.a
@@ -102,10 +102,10 @@ ${LIBDIR}/libproj.a: ${CURDIR}/proj
 	&& cmake --build . --target clean && cmake  --build . --config Release && cmake --install . --config Release
 
 ${CURDIR}/proj:
-	curl -L https://download.osgeo.org/proj/proj-9.2.1.tar.gz > proj.tar.gz
+	curl -L https://download.osgeo.org/proj/proj-9.9.0.tar.gz > proj.tar.gz
 	tar -xzf proj.tar.gz
 	rm proj.tar.gz
-	mv proj-9.2.1 proj
+	mv proj-9.9.0 proj
 
 ${LIBDIR}/libgeos.a: ${CURDIR}/geos
 	cd geos && cmake \
@@ -119,10 +119,10 @@ ${LIBDIR}/libgeos.a: ${CURDIR}/geos
 	&& cmake --build . --target clean && cmake  --build . --config Release && cmake --install . --config Release
 
 ${CURDIR}/geos:
-	curl https://download.osgeo.org/geos/geos-3.12.0.tar.bz2 > geos.tar.bz2
+	curl https://download.osgeo.org/geos/geos-3.15.0.tar.bz2 > geos.tar.bz2
 	tar -xzf geos.tar.bz2
 	rm geos.tar.bz2
-	mv geos-3.12.0 geos
+	mv geos-3.15.0 geos
 
 
 
@@ -157,10 +157,10 @@ ${LIBDIR}/libsqlite3.a: ${CURDIR}/sqlite3 ${LIBDIR}/libicu.a
 	cp -f -v "${CURDIR}/sqlite3/"*.h ${INCLUDEDIR}
 
 ${CURDIR}/sqlite3:
-	curl -L https://www.sqlite.org/2023/sqlite-amalgamation-3430200.zip -o sqlite3.zip
+	curl -L https://www.sqlite.org/2026/sqlite-amalgamation-3540000.zip -o sqlite3.zip
 	unzip sqlite3.zip
 	rm sqlite3.zip
-	mv sqlite-amalgamation-3430200 sqlite3
+	mv sqlite-amalgamation-3540000 sqlite3
 	./patch-sqlite3
 	touch sqlite3
 
@@ -190,7 +190,7 @@ ${LIBDIR}/libicu.a: ${CURDIR}/icu
 	&& make clean install
 
 ${CURDIR}/icu:
-	curl -L https://github.com/unicode-org/icu/releases/download/release-73-2/icu4c-73_2-src.tgz -o icu.tgz
+	curl -L https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz -o icu.tgz
 	tar -xzf icu.tgz
 	rm icu.tgz
 	ICU_INSTALL_DIR="${CURDIR}/icu" \
