@@ -51,4 +51,4 @@ make_framework arm64-sim iphonesimulator arm64-apple-ios17.0-simulator
 xcodebuild -create-xcframework \
     -framework "$OUT/arm64-ios/$FW_NAME.framework" \
     -framework "$OUT/arm64-sim/$FW_NAME.framework" \
-    -output LibSpatialite.xcframework
+    -output spatialite.xcframework

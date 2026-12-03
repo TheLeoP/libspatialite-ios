@@ -198,4 +198,4 @@ ${CURDIR}/icu:
 
 
 clean:
-	rm -rf build geos proj spatialite include lib rttopo sqlite3 LibSpatialite.xcframework icu
+	rm -rf build geos proj spatialite include lib rttopo sqlite3 spatialite.xcframework icu
